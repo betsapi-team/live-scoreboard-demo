@@ -12,24 +12,24 @@
 - Auto-refreshes every 5 seconds to keep data in sync with the match
 - Shows the timestamp of the last successful update
 
+No API key is stored in this repository: open the page, paste your own BetsAPI token, and it is saved only in your browser. [Get a token at betsapi.com](https://betsapi.com).
+
 ## Quickstart
 
-1. Sign up at [betsapi.com](https://betsapi.com) and copy your API token
-2. Open `js/app.js` and replace `YOUR_API_TOKEN_HERE` with your token
-3. Open `index.html` in a browser, or host the folder on GitHub Pages
-
-No npm, no build step, no server code.
+1. Open the live demo: https://betsapi-team.github.io/live-scoreboard-demo/
+2. Paste your BetsAPI token into the box and press Save
+3. Live scores appear and refresh automatically
 
 ## Tech stack
 
-- Vanilla JavaScript (fetch API)
+- Vanilla JavaScript (fetch API + localStorage)
 - HTML + CSS
 
 ## Project structure
 
 ```
 live-scoreboard-demo/
-  index.html      # page layout
+  index.html      # page layout + token input
   css/style.css   # styling
   js/app.js       # API calls + rendering
 ```
@@ -45,6 +45,9 @@ Live scores, statistics and in-play odds update every 3 to 5 seconds.
 **What sports are covered?**
 50+ sports including soccer, basketball, tennis, ice hockey, table tennis, cricket, snooker, darts, horse racing, greyhounds, and esports (LoL, Dota 2, CS2).
 
+**Why do I need to paste my own token?**
+So no secret is stored in this public repository. Your token is kept only in your browser's localStorage and sent directly to the BetsAPI API.
+
 **Can I use this code in my own project?**
 Yes, MIT license. Keep the link back to BetsAPI.
 
@@ -56,4 +59,5 @@ This demo is for educational purposes. Sports betting may be restricted in your 
 
 - [BetsAPI documentation](https://betsapi.com/docs)
 - [BetsAPI pricing](https://betsapi.com/pricing)
-- [More BetsAPI examples](https://github.com/betsapi)
+- [In-Play Odds Tracker Demo](https://github.com/betsapi-team/in-play-odds-tracker) - track live odds movements
+- [More BetsAPI examples](https://github.com/betsapi-team)
