@@ -1,36 +1,71 @@
 // BetsAPI Live Scoreboard Demo
 // ---------------------------------------------------------------
-// Verified against the real API response on 2026-10-25:
-//   GET https://api.b365api.com/v1/events/inplay?token=TOKEN&sport_id=1
+// No API token is stored in this code. Each visitor pastes their
+// own BetsAPI token into the page; it is saved only in the
+// visitor's browser (localStorage) and sent directly to the API.
 //
-// STEP 1: Sign up at https://betsapi.com and copy your API token
-// STEP 2: Paste it below, replacing YOUR_API_TOKEN_HERE
+// Verified against the real API on 2026-10-25:
+//   GET https://api.b365api.com/v1/events/inplay?token=TOKEN&sport_id=1
 // ---------------------------------------------------------------
 
 const CONFIG = {
-  TOKEN: "YOUR_API_TOKEN_HERE",
-  API_BASE: "https://api.b365api.com",    // verified
-  ENDPOINT: "/v1/events/inplay",         // verified
-  SPORT_ID: "1",                         // soccer by default; see docs for IDs
+  API_BASE: "https://api.b365api.com",
+  ENDPOINT: "/v1/events/inplay",
+  SPORT_ID: "1",            // soccer by default; see docs for other IDs
   REFRESH_MS: 5000,
+  TOKEN_KEY: "betsapi_token",
 };
 
-const eventsEl   = document.getElementById("events");
-const statusEl   = document.getElementById("status");
-const lastUpdEl  = document.getElementById("last-update");
-const refreshBtn = document.getElementById("refresh-btn");
+const eventsEl     = document.getElementById("events");
+const statusEl     = document.getElementById("status");
+const lastUpdEl    = document.getElementById("last-update");
+const refreshBtn   = document.getElementById("refresh-btn");
+const tokenForm    = document.getElementById("token-form");
+const tokenInput   = document.getElementById("token-input");
+const tokenSaveBtn = document.getElementById("token-save");
+const changeBtn    = document.getElementById("change-token");
+
+// ---- Token handling (stored only in the visitor's browser) ----
+function getToken() {
+  return localStorage.getItem(CONFIG.TOKEN_KEY) || "";
+}
+
+function showTokenForm() {
+  tokenForm.style.display = "block";
+  changeBtn.style.display = "none";
+}
+
+function hideTokenForm() {
+  tokenForm.style.display = "none";
+  changeBtn.style.display = "";
+}
+
+tokenSaveBtn.addEventListener("click", function () {
+  var t = tokenInput.value.trim();
+  if (!t) { setStatus("error", "Please paste a token first"); return; }
+  localStorage.setItem(CONFIG.TOKEN_KEY, t);
+  hideTokenForm();
+  loadEvents();
+});
+
+changeBtn.addEventListener("click", function () {
+  tokenInput.value = getToken();
+  showTokenForm();
+  setStatus("", "Paste your token and press Save");
+});
 
 function buildUrl() {
   return CONFIG.API_BASE + CONFIG.ENDPOINT +
-    "?token=" + encodeURIComponent(CONFIG.TOKEN) +
+    "?token=" + encodeURIComponent(getToken()) +
     "&sport_id=" + encodeURIComponent(CONFIG.SPORT_ID);
 }
 
-// Fetch live events from BetsAPI
+// ---- Fetch live events ----
 async function loadEvents() {
-  if (CONFIG.TOKEN === "YOUR_API_TOKEN_HERE") {
-    setStatus("error", "Add your BetsAPI token in js/app.js first");
-    renderEmpty("Configuration needed: open js/app.js and paste your API token.");
+  if (!getToken()) {
+    setStatus("error", "Add your BetsAPI token above to load live data");
+    showTokenForm();
+    renderEmpty("Paste your BetsAPI token in the box above, then live scores will appear here.");
     return;
   }
 
@@ -39,19 +74,15 @@ async function loadEvents() {
     const res = await fetch(buildUrl());
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
+    if (data.success !== 1) throw new Error("API returned success=" + data.success);
 
-    if (data.success !== 1) {
-      throw new Error("API returned success=" + data.success);
-    }
-
-    // verified response shape: { success, pager, results: [...] }
     const events = data.results || [];
     renderEvents(events);
     setStatus("ok", events.length + " live events");
     lastUpdEl.textContent = "Updated " + new Date().toLocaleTimeString();
   } catch (err) {
     setStatus("error", "Request failed: " + err.message);
-    renderEmpty("Could not load data. Check your token and internet connection.");
+    renderEmpty("Could not load data. Check your token - get a fresh one at betsapi.com.");
   }
 }
 
@@ -64,13 +95,7 @@ function renderEmpty(msg) {
   eventsEl.innerHTML = '<div class="empty">' + escapeHtml(msg) + "</div>";
 }
 
-// Render one card per live event
-// Verified field mapping against the real API response:
-//   ev.home.name / ev.away.name   team names
-//   ev.league.name                competition name
-//   ev.ss                         live score string, e.g. "2-1" (may be null pre-start)
-//   ev.timer.tm                   match minute (number); ev.timer.ts = seconds
-//   ev.time_status                "1" = live
+// Verified field mapping: home.name / away.name / league.name / ss / timer.tm / time_status "1"
 function renderEvents(events) {
   const live = events.filter(function (ev) { return String(ev.time_status) === "1"; });
 
@@ -84,11 +109,7 @@ function renderEvents(events) {
     var away   = (ev.away && ev.away.name) || "Away";
     var league = (ev.league && ev.league.name) || "";
     var ss     = ev.ss || "-";
-
-    var timer = "";
-    if (ev.timer && ev.timer.tm != null) {
-      timer = ev.timer.tm + "'";
-    }
+    var timer  = (ev.timer && ev.timer.tm != null) ? ev.timer.tm + "'" : "";
 
     return (
       '<div class="event">' +
@@ -107,7 +128,6 @@ function renderEvents(events) {
   }).join("");
 }
 
-// Minimal HTML escaping to keep the page safe
 function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
