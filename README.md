@@ -43,7 +43,7 @@ No Node.js, package manager, build process, or frontend framework is required.
 
 The demo uses the BetsAPI Events API endpoint:
 
-`GET https://api.b365api.com/v1/events/inplay`
+`GET https://api.b365api.com/v3/events/inplay`
 
 The default sport identifier is `1` for soccer.
 
@@ -71,7 +71,7 @@ The application sends a GET request to the BetsAPI Events API using the user's t
 Example request:
 
 ```text
-https://api.b365api.com/v1/events/inplay?token=YOUR_TOKEN&sport_id=1
+https://api.b365api.com/v3/events/inplay?token=YOUR_TOKEN&sport_id=1
 ```
 
 The application processes the returned JSON data and displays available in-play events.
