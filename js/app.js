@@ -4,13 +4,13 @@
 // own BetsAPI token into the page; it is saved only in the
 // visitor's browser (localStorage) and sent directly to the API.
 //
-// Verified against the real API on 2026-10-25:
-//   GET https://api.b365api.com/v1/events/inplay?token=TOKEN&sport_id=1
+// Endpoint version checked against the official BetsAPI documentation:
+//   GET https://api.b365api.com/v3/events/inplay?token=TOKEN&sport_id=1
 // ---------------------------------------------------------------
 
 const CONFIG = {
   API_BASE: "https://api.b365api.com",
-  ENDPOINT: "/v1/events/inplay",
+  ENDPOINT: "/v3/events/inplay",
   SPORT_ID: "1",            // soccer by default; see docs for other IDs
   REFRESH_MS: 5000,
   TOKEN_KEY: "betsapi_token",

@@ -1,40 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Live Scoreboard Demo - BetsAPI</title>
-  <meta name="description" content="A demo dashboard displaying live sports scores from the BetsAPI live sports data API.">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Football Scores API Demo | BetsAPI</title>
+<meta name="description" content="Explore a working BetsAPI live football scoreboard demo. Retrieve in-play events, team names, scores and match timers with the Events API using JavaScript.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://betsapi-team.github.io/live-scoreboard-demo/">
+<meta name="theme-color" content="#0f1420">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BetsAPI">
+<meta property="og:title" content="Live Football Scores API Demo | BetsAPI">
+<meta property="og:description" content="A practical JavaScript example for retrieving and displaying live football scores with the BetsAPI Events API.">
+<meta property="og:url" content="https://betsapi-team.github.io/live-scoreboard-demo/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Live Football Scores API Demo | BetsAPI">
+<meta name="twitter:description" content="Explore a practical live football scoreboard built with the BetsAPI Events API.">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BetsAPI Live Scoreboard Demo","applicationCategory":"DeveloperApplication","operatingSystem":"Web","description":"A demonstration project showing how to retrieve in-play football events from the BetsAPI Events API and render team names, scores and match timers in a browser.","url":"https://betsapi-team.github.io/live-scoreboard-demo/","codeRepository":"https://github.com/betsapi-team/live-scoreboard-demo","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"BetsAPI","url":"https://betsapi.com/"},"featureList":["Retrieve in-play football events","Display home and away teams and live scores","Show available match timer information","Refresh event data in the browser","Use a visitor-supplied BetsAPI API token"]}
+</script>
 </head>
 <body>
-
-  <header>
-    <h1>Live Scoreboard</h1>
-    <p class="subtitle">Live scores via <a href="https://betsapi.com" target="_blank" rel="noopener">BetsAPI</a></p>
-
-    <!-- Token form: visitors paste their OWN token, stored only in their browser -->
-    <div id="token-form" class="token-form" style="display:none">
-      <input type="text" id="token-input" placeholder="Paste your BetsAPI token here" autocomplete="off">
-      <button id="token-save" type="button">Save</button>
-      <span class="token-hint">Get a token at <a href="https://betsapi.com" target="_blank" rel="noopener">betsapi.com</a> - it is stored only in your browser</span>
-    </div>
-
-    <div class="toolbar">
-      <span id="status" class="status">Loading...</span>
-      <span id="last-update" class="last-update"></span>
-      <button id="change-token" type="button" style="display:none">Change token</button>
-      <button id="refresh-btn" type="button">Refresh</button>
-    </div>
-  </header>
-
-  <main id="events" class="events"></main>
-
-  <footer>
-    <p>Demo project for the BetsAPI sports data API. Data may be delayed.</p>
-    <p class="disclaimer">For educational purposes only. Sports betting may be restricted in your jurisdiction.</p>
-  </footer>
-
-  <script src="js/app.js"></script>
+<header>
+<h1>Live Football Scoreboard Demo</h1>
+<p class="subtitle">A practical live scores integration example using the <a href="https://betsapi.com/" target="_blank" rel="noopener">BetsAPI Sports Data API</a></p>
+<div id="token-form" class="token-form" style="display:none">
+<input type="password" id="token-input" placeholder="Paste your BetsAPI token here" autocomplete="off" aria-label="BetsAPI API token">
+<button id="token-save" type="button">Save token</button>
+<span class="token-hint">Get API access at <a href="https://betsapi.com/" target="_blank" rel="noopener">BetsAPI</a>. Your token is stored in this browser only.</span>
+</div>
+<div class="toolbar">
+<span id="status" class="status" role="status" aria-live="polite">Loading...</span>
+<span id="last-update" class="last-update"></span>
+<button id="change-token" type="button" style="display:none">Change token</button>
+<button id="refresh-btn" type="button">Refresh scores</button>
+</div>
+</header>
+<main>
+<section aria-label="Live football scores"><div id="events" class="events" aria-live="polite"></div></section>
+<article class="content-section">
+<h2>About this live scores API demo</h2>
+<p>This browser-based scoreboard demonstrates how a developer can request in-play football events from the BetsAPI Events API and present the response as a live match list. It uses plain HTML, CSS and JavaScript, so there is no frontend framework or build step to configure.</p>
+<p>Enter your own BetsAPI API token above to load event data. The example is configured for soccer with <code>sport_id=1</code>. The events returned depend on your API access, the selected sport and the availability of live matches.</p>
+<h2>How the integration works</h2>
+<ol>
+<li>The browser reads the API token that you entered and saved locally.</li>
+<li>JavaScript sends a GET request to <code>/v3/events/inplay</code> with the token and <code>sport_id=1</code>.</li>
+<li>The application checks the API response and filters events whose <code>time_status</code> is <code>1</code>.</li>
+<li>For each live event, it displays the league, home team, away team, score and available match timer.</li>
+<li>The demo polls the endpoint every five seconds and also provides a manual refresh button.</li>
+</ol>
+<p>Example endpoint:</p>
+<pre><code>GET https://api.b365api.com/v3/events/inplay?token=YOUR_TOKEN&amp;sport_id=1</code></pre>
+<h2>Event fields used by the scoreboard</h2>
+<div class="table-wrap"><table><thead><tr><th>Response field</th><th>How the demo uses it</th></tr></thead><tbody>
+<tr><td><code>home.name</code></td><td>Home team name</td></tr><tr><td><code>away.name</code></td><td>Away team name</td></tr><tr><td><code>league.name</code></td><td>Competition or league label</td></tr><tr><td><code>ss</code></td><td>Available score string</td></tr><tr><td><code>timer.tm</code></td><td>Available match time in minutes</td></tr><tr><td><code>time_status</code></td><td>Used to identify in-play events</td></tr>
+</tbody></table></div>
+<p>Field availability can vary by event and response. This example displays fallback labels when some values are missing; consult the official API documentation for the current response schema.</p>
+<h2>What this example demonstrates</h2>
+<ul><li>Connecting a browser interface to a sports live scores API.</li><li>Requesting in-play football fixtures and processing JSON responses.</li><li>Rendering event data with vanilla JavaScript.</li><li>Handling missing tokens, empty live-event lists and failed requests.</li><li>Keeping the API token out of the public source code.</li></ul>
+<h2>API access, security and limitations</h2>
+<p>This is a client-side learning demo, not a production data-delivery service. Each visitor must supply a valid token with the necessary API permissions. The token is stored in the browser's <code>localStorage</code> and sent from that browser to the API. Avoid entering sensitive credentials on shared or untrusted devices.</p>
+<p>The five-second interval is the application's polling interval. It does not guarantee that the underlying source publishes new data every five seconds. Available sports, competitions, event details and update timing depend on the API endpoint, data source and account package. For production use, consider server-side credential management, caching, rate-limit handling, monitoring and resilient error handling.</p>
+<h2>Frequently asked questions</h2>
+<h3>Does this live scoreboard include an API token?</h3><p>No. You must provide your own BetsAPI token. No token is embedded in this public repository.</p>
+<h3>Which sport does the demo display?</h3><p>The current example requests soccer using <code>sport_id=1</code>. Other sports require the appropriate sport identifier and API access.</p>
+<h3>How often does the scoreboard refresh?</h3><p>The browser requests the in-play events endpoint every five seconds. This is the demo's polling interval, not a promise about the provider's data update frequency.</p>
+<h3>Can I use this code in a production application?</h3><p>Use it as an integration reference. A production system should protect credentials on a server, validate API responses, handle rate limits and network failures, and follow the applicable API terms and repository license.</p>
+<h2>Related BetsAPI resources</h2>
+<ul>
+<li><a href="https://betsapi.com/docs/events/inplay.html" target="_blank" rel="noopener">BetsAPI In-Play Events API documentation</a> — official endpoint, parameters and response reference.</li>
+<li><a href="https://betsapi.com/docs/samples/inplay.json" target="_blank" rel="noopener">In-Play Events JSON response sample</a> — inspect the documented event fields.</li>
+<li><a href="https://betsapi.com/kb/api-integration-technical-guides/integrate-sports-data-api" target="_blank" rel="noopener">How to Integrate a Sports Data API</a> — broader implementation guidance.</li>
+<li><a href="https://betsapi.com/mm/pricing" target="_blank" rel="noopener">BetsAPI packages</a> — review available API access.</li>
+<li><a href="https://github.com/betsapi-team/live-scoreboard-demo" target="_blank" rel="noopener">Source code on GitHub</a> — inspect the complete demo.</li>
+<li><a href="https://betsapi-team.github.io/in-play-odds-tracker/" target="_blank" rel="noopener">In-Play Odds Tracker demo</a> — a related example for retrieving and recording 1X2 odds.</li>
+</ul>
+</article>
+</main>
+<footer><p>Live football scoreboard integration demo by <a href="https://betsapi.com/" target="_blank" rel="noopener">BetsAPI</a>.</p><p class="disclaimer">For educational purposes only. Data may be delayed or unavailable. Sports betting may be restricted in your jurisdiction.</p></footer>
+<script src="js/app.js"></script>
 </body>
 </html>
