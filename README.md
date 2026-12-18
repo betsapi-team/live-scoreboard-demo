@@ -129,6 +129,9 @@ This repository is intended as an educational integration example. For productio
 ## Official Resources
 
 - [BetsAPI Website](https://betsapi.com/)
+- [BetsAPI In-Play Events API Documentation](https://betsapi.com/docs/events/inplay.html)
+- [In-Play Events JSON Response Sample](https://betsapi.com/docs/samples/inplay.json)
+- [Sports Data API Integration Guide](https://betsapi.com/kb/api-integration-technical-guides/integrate-sports-data-api)
 - [BetsAPI API Documentation](https://betsapi.com/docs/)
 - [BetsAPI Pricing and Packages](https://betsapi.com/mm/pricing)
 - [BetsAPI In-Play Odds Tracker Demo](https://github.com/betsapi-team/in-play-odds-tracker)
