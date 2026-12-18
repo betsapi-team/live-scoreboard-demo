@@ -26,7 +26,7 @@
 <h1>Live Football Scoreboard Demo</h1>
 <p class="subtitle">A practical live scores integration example using the <a href="https://betsapi.com/" target="_blank" rel="noopener">BetsAPI Sports Data API</a></p>
 <div id="token-form" class="token-form" style="display:none">
-<input type="text" id="token-input" placeholder="Paste your BetsAPI token here" autocomplete="off" aria-label="BetsAPI API token">
+<input type="password" id="token-input" placeholder="Paste your BetsAPI token here" autocomplete="off" aria-label="BetsAPI API token">
 <button id="token-save" type="button">Save token</button>
 <span class="token-hint">Get API access at <a href="https://betsapi.com/" target="_blank" rel="noopener">BetsAPI</a>. Your token is stored in this browser only.</span>
 </div>
@@ -46,13 +46,13 @@
 <h2>How the integration works</h2>
 <ol>
 <li>The browser reads the API token that you entered and saved locally.</li>
-<li>JavaScript sends a GET request to <code>/v1/events/inplay</code> with the token and <code>sport_id=1</code>.</li>
+<li>JavaScript sends a GET request to <code>/v3/events/inplay</code> with the token and <code>sport_id=1</code>.</li>
 <li>The application checks the API response and filters events whose <code>time_status</code> is <code>1</code>.</li>
 <li>For each live event, it displays the league, home team, away team, score and available match timer.</li>
 <li>The demo polls the endpoint every five seconds and also provides a manual refresh button.</li>
 </ol>
 <p>Example endpoint:</p>
-<pre><code>GET https://api.b365api.com/v1/events/inplay?token=YOUR_TOKEN&amp;sport_id=1</code></pre>
+<pre><code>GET https://api.b365api.com/v3/events/inplay?token=YOUR_TOKEN&amp;sport_id=1</code></pre>
 <h2>Event fields used by the scoreboard</h2>
 <div class="table-wrap"><table><thead><tr><th>Response field</th><th>How the demo uses it</th></tr></thead><tbody>
 <tr><td><code>home.name</code></td><td>Home team name</td></tr><tr><td><code>away.name</code></td><td>Away team name</td></tr><tr><td><code>league.name</code></td><td>Competition or league label</td></tr><tr><td><code>ss</code></td><td>Available score string</td></tr><tr><td><code>timer.tm</code></td><td>Available match time in minutes</td></tr><tr><td><code>time_status</code></td><td>Used to identify in-play events</td></tr>
@@ -70,7 +70,7 @@
 <h3>Can I use this code in a production application?</h3><p>Use it as an integration reference. A production system should protect credentials on a server, validate API responses, handle rate limits and network failures, and follow the applicable API terms and repository license.</p>
 <h2>Related BetsAPI resources</h2>
 <ul>
-<li><a href="https://betsapi.com/docs/" target="_blank" rel="noopener">BetsAPI API documentation</a> — endpoint and response reference.</li>
+<li><a href="https://betsapi.com/docs/events/inplay.html" target="_blank" rel="noopener">BetsAPI In-Play Events API documentation</a> — official endpoint, parameters and response reference.</li>
 <li><a href="https://betsapi.com/mm/pricing" target="_blank" rel="noopener">BetsAPI packages</a> — review available API access.</li>
 <li><a href="https://github.com/betsapi-team/live-scoreboard-demo" target="_blank" rel="noopener">Source code on GitHub</a> — inspect the complete demo.</li>
 <li><a href="https://betsapi-team.github.io/in-play-odds-tracker/" target="_blank" rel="noopener">In-Play Odds Tracker demo</a> — a related example for retrieving and recording 1X2 odds.</li>
